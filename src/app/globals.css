@@ -101,6 +101,54 @@ body {
   animation: pulseRing 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
+@keyframes maskedLineUp {
+  0% {
+    transform: translate3d(0, 118%, 0) skewY(2.5deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0%, 0) skewY(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes foilSweep {
+  0% {
+    background-position: 140% 0;
+  }
+  100% {
+    background-position: -40% 0;
+  }
+}
+
+.animate-masked-word-1 {
+  animation: maskedLineUp 1.05s cubic-bezier(0.19, 1, 0.22, 1) 0.15s both;
+}
+
+.animate-masked-word-2 {
+  animation: maskedLineUp 1.05s cubic-bezier(0.19, 1, 0.22, 1) 0.34s both;
+}
+
+.animate-masked-sub {
+  animation: maskedLineUp 0.9s cubic-bezier(0.19, 1, 0.22, 1) 0.6s both;
+}
+
+.text-foil-sweep {
+  background-image: linear-gradient(
+    110deg,
+    #b7aea2 0%,
+    #b7aea2 36%,
+    #fffaf2 50%,
+    #e6dac8 62%,
+    #f6f4f0 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foilSweep 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-bg,
   .animate-hero-1,
