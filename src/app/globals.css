@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --color-alabaster: #F6F4F0;
+  --color-charcoal: #1A1918;
+  --color-ink: #1F1E1C;
+  --color-muted: #5F5B55;
+  --color-stone: #E5E1DA;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F6F4F0;
+  color: #1A1918;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.clip-chamfer-tl {
+  clip-path: url(#chamfer-tl);
+}
+
+.clip-chamfer-card {
+  clip-path: url(#chamfer-card);
+}
+
+.clip-chamfer-tr {
+  clip-path: url(#chamfer-tr);
+}
+
+/* Luxury Hero Entrance Keyframes */
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroBgSettle {
+  0% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.animate-hero-bg {
+  animation: heroBgSettle 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hero-1 {
+  opacity: 0;
+  animation: heroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+.animate-hero-2 {
+  opacity: 0;
+  animation: heroFadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+}
+
+.animate-hero-3 {
+  opacity: 0;
+  animation: heroFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+}
+
+.animate-hero-4 {
+  opacity: 0;
+  animation: heroFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-bg,
+  .animate-hero-1,
+  .animate-hero-2,
+  .animate-hero-3,
+  .animate-hero-4,
+  .animate-pulse-ring {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
